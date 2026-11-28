@@ -27,6 +27,9 @@ To require a separate write token, configure both `read` and `write` groups in t
 Otherwise the read token also permits write tools, including event responses.
 The current application ignores `BASE_URL`.
 
+The container defaults to UTC. Set `TZ` in `.env` to an IANA timezone such as `America/New_York` to display log timestamps in local time.
+This only changes timestamp display; the server's clock calculations remain UTC and Spond event times remain in `Europe/Oslo`.
+
 ## Check health
 
 ```bash

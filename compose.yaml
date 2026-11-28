@@ -3,6 +3,8 @@ services:
     build: .
     image: ghcr.io/phillyurbs/spond-no-match-mcp:latest
     env_file: .env
+    environment:
+      TZ: ${TZ:-UTC}
     restart: unless-stopped
     ports:
       # Remove this binding when using an external reverse proxy network.
