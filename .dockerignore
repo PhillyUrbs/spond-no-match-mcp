@@ -4,6 +4,7 @@ __pycache__
 .ruff_cache
 *.egg-info
 .git
+.github
 .venv
 binaries/
 config/
@@ -14,8 +15,10 @@ conftest.py
 scripts/
 requirements-dev.txt
 pyproject.toml
+uv.lock
 .mise.toml
 .build-tag
-.env
+.env*
+tests/
 .gitignore
 .dockerignore
