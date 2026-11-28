@@ -1,0 +1,28 @@
+services:
+  spond:
+    build: .
+    image: ghcr.io/phillyurbs/spond-no-match-mcp:latest
+    env_file: .env
+    restart: unless-stopped
+    ports:
+      # Remove this binding when using an external reverse proxy network.
+      - "127.0.0.1:8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os, urllib.request; urllib.request.urlopen('http://localhost:' + os.environ.get('PORT', '8080') + '/health', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    # networks:
+    #   - proxy
+
+# networks:
+#   proxy:
+#     external: true
+#     name: your-reverse-proxy-network
